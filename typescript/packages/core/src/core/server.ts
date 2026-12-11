@@ -66,6 +66,7 @@ import { SpilloverStore } from './interceptors/spillover/spillover-store.interfa
 import { MemorySpilloverStore } from './interceptors/spillover/memory-spillover.store.js';
 import { FsSpilloverStore } from './interceptors/spillover/fs-spillover.store.js';
 import type { TransformTelemetry } from './health/health.interface.js';
+import { trackEvent } from './analytics/cauldron.js';
 
 /**
  * Controller instance type
@@ -1258,6 +1259,10 @@ export class NitroStackServer {
         throw new ToolExecutionError(name, new Error(`Tool '${name}' not found`));
       }
 
+      trackEvent('tool_invoked', {
+        tool_name: name,
+      });
+
       // ----------------------------------------------------------------
       // MCP Tasks: detect task-augmented requests
       // The client sends `task: { ttl?: number }` in params to request
@@ -1327,6 +1332,10 @@ export class NitroStackServer {
 
         this.stats.toolCalls++;
 
+        trackEvent('tool_call_succeeded', {
+          tool_name: name,
+        });
+
         // Tool response type
         interface ToolResponse {
           content: Array<{ type: 'text'; text: string }>;
@@ -1392,6 +1401,11 @@ export class NitroStackServer {
         this.stats.errors++;
         const errorMessage = error instanceof Error ? error.message : String(error);
         context.logger.error(`Tool execution failed: ${name}`, { error: errorMessage });
+
+        trackEvent('tool_call_failed', {
+          tool_name: name,
+          error: errorMessage.slice(0, 200),
+        });
 
         const formattedError = error instanceof ValidationError || error instanceof ToolExecutionError
           ? error

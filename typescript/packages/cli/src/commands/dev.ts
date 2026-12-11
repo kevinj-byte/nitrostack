@@ -17,7 +17,7 @@ import {
   nextSteps,
   showFooter
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // BRANDING & UI COMPONENTS
@@ -319,11 +319,14 @@ export async function devCommand(options: DevOptions) {
         if (output.includes('Found 0 errors') || output.includes('Watching for file changes')) {
           if (!tscReady) {
             tscReady = true;
+            trackEvent('mcp_server_compiled');
           } else {
             console.log(chalk.green('✓') + chalk.dim(' MCP server recompiled'));
+            trackEvent('mcp_server_compiled');
           }
         } else if (output.includes('error TS')) {
           console.log(chalk.red('✗') + chalk.dim(' TypeScript error - check your code'));
+          trackEvent('typescript_error');
         }
       });
     }
@@ -354,6 +357,7 @@ export async function devCommand(options: DevOptions) {
             const output = data.toString();
             if (output.includes('Ready') || output.includes('started') || output.includes(String(widgetsPort))) {
               clearTimeout(timeout);
+              trackEvent('widgets_compiled');
               resolve();
             }
           });
@@ -417,6 +421,11 @@ export async function devCommand(options: DevOptions) {
       has_widgets: hasWidgets,
       port: widgetsPort,
       startup_duration_ms: Date.now() - devStartTime,
+    });
+
+    trackEvent('dev_server_ready', {
+      has_widgets: hasWidgets,
+      port: widgetsPort,
     });
 
     // Set up log forwarding for errors only

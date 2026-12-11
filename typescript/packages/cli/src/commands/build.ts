@@ -15,7 +15,7 @@ import {
   NITRO_BANNER_FULL,
   showFooter
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 
 export function createWidgetEntryCode(entryPoint: string): string {
   const normalizedPath = entryPoint.replace(/\\/g, '/');
