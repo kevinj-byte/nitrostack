@@ -16,7 +16,7 @@ import {
   NITRO_BANNER_FULL,
   showFooter
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 
 import { cloneSkillsRepo } from '../skills/clone.js';
 import { discoverSkills } from '../skills/discover.js';

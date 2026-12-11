@@ -15,7 +15,7 @@ import {
   brand,
   NITRO_BANNER_FULL
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 
 type CursorConnectionType = 'command' | 'legacy-sse' | 'streamable-http';
 

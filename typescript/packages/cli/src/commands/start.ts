@@ -13,7 +13,7 @@ import {
   NITRO_BANNER_FULL,
   showFooter
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 
 interface StartOptions {
   port?: string;
@@ -68,6 +68,11 @@ export async function startCommand(options: StartOptions) {
     has_built_widgets: hasBuiltWidgets,
     port: Number(port),
     build_exists: true,
+  });
+
+  trackEvent('production_server_ready', {
+    has_built_widgets: hasBuiltWidgets,
+    port: Number(port),
   });
 
   // Start the MCP server

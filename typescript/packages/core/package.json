@@ -51,6 +51,7 @@
   "author": "Nitrostack Inc <hello@nitrostack.ai>",
   "license": "Apache-2.0",
   "dependencies": {
+    "@helix/cauldron": "file:../../.helix/cauldron",
     "@modelcontextprotocol/node": "^2.0.0",
     "@modelcontextprotocol/sdk": "^1.0.4",
     "@modelcontextprotocol/server": "^2.0.0",

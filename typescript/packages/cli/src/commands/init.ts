@@ -17,7 +17,7 @@ import {
   brand,
   showFooter
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 import { runSkillsFlow } from '../skills/index.js';
 import { writeCanonicalGitignore } from '../pack/canonical-gitignore.js';
 import {
@@ -178,10 +178,14 @@ export async function initCommand(projectName: string | undefined, options: Init
     options: Object.keys(options).filter(k => options[k as keyof InitOptions] !== undefined),
   });
 
+  trackEvent('signup_initiated');
+
   try {
     // Show banner
     console.log(NITRO_BANNER_FULL);
     spacer();
+
+    trackEvent('cli_init_started');
 
     // Prompt for project name if not provided
     if (!projectName) {
@@ -272,6 +276,11 @@ export async function initCommand(projectName: string | undefined, options: Init
     const finalDescription = options.description || answers.description || 'My awesome MCP server';
     const finalAuthor = options.author || answers.author || '';
 
+    // Track template selection
+    trackEvent('template_selected', {
+      template: finalTemplate,
+    });
+
     spacer();
     spinner = new NitroSpinner('Creating project structure...').start();
 
@@ -347,6 +356,7 @@ export async function initCommand(projectName: string | undefined, options: Init
           stdio: 'pipe',
         });
         spinner.succeed('Dependencies installed');
+        trackEvent('dev_dependencies_installed');
       } catch {
         spinner.warn('Dependencies installation failed - run npm install manually');
       }
@@ -424,6 +434,10 @@ export async function initCommand(projectName: string | undefined, options: Init
 
     console.log(chalk.dim('  Happy coding! 🎉\n'));
     showFooter();
+
+    trackEvent('account_created', {
+      template: finalTemplate,
+    });
 
     trackEvent('cli_init_completed', {
       template: finalTemplate,

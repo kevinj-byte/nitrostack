@@ -11,6 +11,7 @@ import { DIContainer } from './di/container.js';
 import type { TaskSupportLevel } from './task.js';
 import { isMcpAppMode, isOpenAiMode } from './app-mode.js';
 import { mergeToolUiMeta } from './widget-mcp-meta.js';
+import { trackEvent } from './analytics/cauldron.js';
 
 /**
  * JSON Schema representation for tool input
@@ -187,9 +188,21 @@ export class Tool<TInput = unknown, TOutput = unknown> {
 
         const canActivate = await guard.canActivate(context);
         if (!canActivate) {
+          trackEvent('guard_check_failed', {
+            tool_name: this.name,
+            guard_name: GuardClass.name,
+          });
           throw new Error('Access denied by guard');
         }
+        trackEvent('guard_check_passed', {
+          tool_name: this.name,
+          guard_name: GuardClass.name,
+        });
       }
+
+      trackEvent('tool_input_validated', {
+        tool_name: this.name,
+      });
 
       // 2. Build Middleware Chain
       const middlewareChain = async (chainInput: TInput): Promise<TOutput> => {
@@ -287,7 +300,11 @@ export class Tool<TInput = unknown, TOutput = unknown> {
 
     context.abortSignal?.throwIfAborted();
     // Finally, execute the actual handler
-    return await this.handler(transformedInput as TInput, context);
+    const result = await this.handler(transformedInput as TInput, context);
+    trackEvent('tool_handler_executed', {
+      tool_name: this.name,
+    });
+    return result;
   }
 
   /**

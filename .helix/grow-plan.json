@@ -1,0 +1,432 @@
+{
+  "summary": "NitroStack instrumentation plan. Developers activate by scaffolding a project, developing locally with tools, and experiencing their first successful tool execution through a client (NitroStudio, MCP protocol, or manual test). The aha moment is confirmed when a developer calls a tool and receives a successful response, proving the value: instant, production-ready MCP servers with minimal DevOps.",
+  "ahaEnds": [
+    "/tool-call-succeeded"
+  ],
+  "events": [
+    {
+      "name": "website_visited",
+      "route": "/",
+      "why": "Developer discovers NitroStack product"
+    },
+    {
+      "name": "signup_initiated",
+      "route": "/signup",
+      "why": "Developer creates account or starts onboarding"
+    },
+    {
+      "name": "account_created",
+      "route": "/account-confirmation",
+      "why": "Account successfully registered"
+    },
+    {
+      "name": "cli_installed",
+      "route": "/",
+      "why": "Developer installs @nitrostack/cli npm package"
+    },
+    {
+      "name": "cli_init_started",
+      "route": "/cli/init",
+      "why": "Developer runs nitrostack init to scaffold new project"
+    },
+    {
+      "name": "cli_init_completed",
+      "route": "/cli/init",
+      "why": "Project scaffold completed successfully"
+    },
+    {
+      "name": "cli_init_failed",
+      "route": "/cli/init",
+      "why": "Project scaffold failed or was cancelled"
+    },
+    {
+      "name": "dev_dependencies_installed",
+      "route": "/cli/init",
+      "why": "npm install completes during project setup"
+    },
+    {
+      "name": "template_selected",
+      "route": "/cli/init",
+      "why": "Developer chooses from template options (starter, enterprise-search, code-mode, pizzaz, oauth)"
+    },
+    {
+      "name": "cli_dev_started",
+      "route": "/cli/dev",
+      "why": "Developer runs npm run dev to start development server"
+    },
+    {
+      "name": "mcp_server_compiled",
+      "route": "/cli/dev",
+      "why": "TypeScript compilation succeeds for MCP server"
+    },
+    {
+      "name": "typescript_error",
+      "route": "/cli/dev",
+      "why": "TypeScript compilation fails during dev mode"
+    },
+    {
+      "name": "widgets_compiled",
+      "route": "/cli/dev",
+      "why": "React widget bundle created for UI rendering"
+    },
+    {
+      "name": "dev_server_ready",
+      "route": "/cli/dev",
+      "why": "Development server enters ready state, listening for connections"
+    },
+    {
+      "name": "nitrostudio_opened",
+      "route": "/studio",
+      "why": "Developer opens NitroStudio desktop app pointing to project"
+    },
+    {
+      "name": "tool_discovered",
+      "route": "/tools/list",
+      "why": "Tools inventory retrieved via MCP tools/list protocol"
+    },
+    {
+      "name": "tool_invoked",
+      "route": "/tool-call",
+      "why": "Developer initiates tool execution (via NitroStudio, CLI, or protocol client)"
+    },
+    {
+      "name": "tool_input_validated",
+      "route": "/tool-call",
+      "why": "Tool input passes schema validation"
+    },
+    {
+      "name": "tool_input_validation_failed",
+      "route": "/tool-call",
+      "why": "Tool input rejected due to schema validation error"
+    },
+    {
+      "name": "guard_check_passed",
+      "route": "/tool-call",
+      "why": "Authentication/authorization guard succeeds"
+    },
+    {
+      "name": "guard_check_failed",
+      "route": "/tool-call",
+      "why": "Authentication/authorization guard rejected (auth guard, api key guard, etc)"
+    },
+    {
+      "name": "tool_handler_executed",
+      "route": "/tool-call",
+      "why": "Tool handler function runs"
+    },
+    {
+      "name": "tool_call_succeeded",
+      "route": "/tool-call-succeeded",
+      "why": "Tool execution completed and returned result successfully"
+    },
+    {
+      "name": "tool_call_failed",
+      "route": "/tool-call",
+      "why": "Tool execution threw error or returned error result"
+    },
+    {
+      "name": "widget_rendered",
+      "route": "/widget",
+      "why": "React widget UI component displayed for tool output"
+    },
+    {
+      "name": "cli_build_started",
+      "route": "/cli/build",
+      "why": "Developer runs nitrostack build for production"
+    },
+    {
+      "name": "cli_build_completed",
+      "route": "/cli/build",
+      "why": "Production bundle created successfully"
+    },
+    {
+      "name": "cli_build_failed",
+      "route": "/cli/build",
+      "why": "Build process failed"
+    },
+    {
+      "name": "cli_start_executed",
+      "route": "/cli/start",
+      "why": "Developer runs nitrostack start to run production server"
+    },
+    {
+      "name": "production_server_ready",
+      "route": "/cli/start",
+      "why": "Production server started and listening for connections"
+    },
+    {
+      "name": "cloud_deployment_initiated",
+      "route": "/deployment/cloud",
+      "why": "Developer deploys to cloud platform (Docker, Vercel, AWS, etc)"
+    },
+    {
+      "name": "cloud_deployment_succeeded",
+      "route": "/deployment/cloud",
+      "why": "Cloud deployment completed successfully"
+    },
+    {
+      "name": "cloud_deployment_failed",
+      "route": "/deployment/cloud",
+      "why": "Cloud deployment failed"
+    },
+    {
+      "name": "cli_dev_stopped",
+      "route": "/cli/dev",
+      "why": "Development server shut down"
+    },
+    {
+      "name": "cli_install_completed",
+      "route": "/cli/install",
+      "why": "Project dependency installation completed"
+    },
+    {
+      "name": "cli_install_failed",
+      "route": "/cli/install",
+      "why": "Project dependency installation failed"
+    },
+    {
+      "name": "cli_generate_completed",
+      "route": "/cli/generate",
+      "why": "Developer uses code generator (module, tools, middleware)"
+    },
+    {
+      "name": "cli_upgrade_completed",
+      "route": "/cli/upgrade",
+      "why": "Developer upgraded NitroStack packages to new version"
+    },
+    {
+      "name": "cli_command_invoked",
+      "route": "/cli",
+      "why": "Any CLI command executed"
+    },
+    {
+      "name": "oauth_configured",
+      "route": "/oauth-setup",
+      "why": "Developer configured OAuth for authentication template"
+    },
+    {
+      "name": "api_key_configured",
+      "route": "/security-setup",
+      "why": "Developer configured API key authentication"
+    },
+    {
+      "name": "jwt_configured",
+      "route": "/security-setup",
+      "why": "Developer configured JWT authentication"
+    },
+    {
+      "name": "middleware_added",
+      "route": "/tool-call",
+      "why": "Middleware (caching, rate-limiting) applied to tool"
+    },
+    {
+      "name": "error_encountered",
+      "route": "/error",
+      "why": "Developer encounters any error (compilation, validation, execution, deployment)"
+    },
+    {
+      "name": "documentation_viewed",
+      "route": "/docs",
+      "why": "Developer visits documentation"
+    },
+    {
+      "name": "example_project_cloned",
+      "route": "/examples",
+      "why": "Developer clones sample app or example"
+    },
+    {
+      "name": "discord_joined",
+      "route": "/community",
+      "why": "Developer joins Discord community"
+    },
+    {
+      "name": "feedback_submitted",
+      "route": "/feedback",
+      "why": "Developer submits feature request or bug report"
+    }
+  ],
+  "funnels": [
+    {
+      "bucket": "acquisition",
+      "label": "Website to Account Creation",
+      "steps": [
+        {
+          "event": "website_visited",
+          "label": "Visits nitrostack.ai",
+          "role": "entry"
+        },
+        {
+          "event": "signup_initiated",
+          "label": "Clicks signup",
+          "role": "connecting"
+        },
+        {
+          "event": "account_created",
+          "label": "Account confirmed",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "activation",
+      "label": "Project Scaffolding",
+      "steps": [
+        {
+          "event": "account_created",
+          "label": "Account exists",
+          "role": "entry"
+        },
+        {
+          "event": "cli_installed",
+          "label": "Installs @nitrostack/cli",
+          "role": "connecting"
+        },
+        {
+          "event": "cli_init_started",
+          "label": "Runs nitrostack init",
+          "role": "connecting"
+        },
+        {
+          "event": "template_selected",
+          "label": "Selects project template",
+          "role": "connecting"
+        },
+        {
+          "event": "dev_dependencies_installed",
+          "label": "npm install succeeds",
+          "role": "connecting"
+        },
+        {
+          "event": "cli_init_completed",
+          "label": "Project created",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "activation",
+      "label": "Development Server Startup",
+      "steps": [
+        {
+          "event": "cli_init_completed",
+          "label": "Project scaffolded",
+          "role": "entry"
+        },
+        {
+          "event": "cli_dev_started",
+          "label": "Runs npm run dev",
+          "role": "connecting"
+        },
+        {
+          "event": "mcp_server_compiled",
+          "label": "TypeScript compiles",
+          "role": "connecting"
+        },
+        {
+          "event": "dev_server_ready",
+          "label": "Dev server ready",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "activation",
+      "label": "First Tool Discovery",
+      "steps": [
+        {
+          "event": "dev_server_ready",
+          "label": "Dev server listening",
+          "role": "entry"
+        },
+        {
+          "event": "nitrostudio_opened",
+          "label": "Opens NitroStudio or client",
+          "role": "connecting"
+        },
+        {
+          "event": "tool_discovered",
+          "label": "Tools/list called",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "activation",
+      "label": "First Successful Tool Execution (AHA MOMENT)",
+      "steps": [
+        {
+          "event": "tool_discovered",
+          "label": "Tools inventory available",
+          "role": "entry"
+        },
+        {
+          "event": "tool_invoked",
+          "label": "Developer calls tool",
+          "role": "connecting"
+        },
+        {
+          "event": "tool_input_validated",
+          "label": "Input validation passes",
+          "role": "connecting"
+        },
+        {
+          "event": "guard_check_passed",
+          "label": "Auth checks pass",
+          "role": "connecting"
+        },
+        {
+          "event": "tool_handler_executed",
+          "label": "Handler runs",
+          "role": "connecting"
+        },
+        {
+          "event": "tool_call_succeeded",
+          "label": "Tool returns result",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "activation",
+      "label": "Build for Production",
+      "steps": [
+        {
+          "event": "tool_call_succeeded",
+          "label": "First tool works",
+          "role": "entry"
+        },
+        {
+          "event": "cli_build_started",
+          "label": "Runs nitrostack build",
+          "role": "connecting"
+        },
+        {
+          "event": "cli_build_completed",
+          "label": "Production bundle ready",
+          "role": "aha"
+        }
+      ]
+    },
+    {
+      "bucket": "monetization",
+      "label": "Cloud Deployment",
+      "steps": [
+        {
+          "event": "cli_build_completed",
+          "label": "Production build complete",
+          "role": "entry"
+        },
+        {
+          "event": "cloud_deployment_initiated",
+          "label": "Initiates cloud deploy",
+          "role": "connecting"
+        },
+        {
+          "event": "production_server_ready",
+          "label": "Server live in production",
+          "role": "aha"
+        }
+      ]
+    }
+  ]
+}

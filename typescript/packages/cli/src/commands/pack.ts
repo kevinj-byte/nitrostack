@@ -10,7 +10,7 @@ import {
   NITRO_BANNER_FULL,
   showFooter,
 } from '../ui/branding.js';
-import { trackEvent, shutdownAnalytics } from '../analytics/posthog.js';
+import { trackEvent, shutdownAnalytics } from '../analytics/cauldron.js';
 import { packProject } from '../pack/pack-project.js';
 import { PackValidationError } from '../pack/validate-project.js';
 import type { PackOptions, PackResult } from '../pack/types.js';
